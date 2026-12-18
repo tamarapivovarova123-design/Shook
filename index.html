@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0b2e">
+<title>СОШ №40 • 5А класс</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --bg-deep: #0d0618;
+    --bg-mid: #1a0b2e;
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-strong: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --accent: #a855f7;
+    --accent-soft: #c084fc;
+    --accent-glow: rgba(168, 85, 247, 0.45);
+    --text: #f3e8ff;
+    --text-dim: #b9a5d9;
+    --text-faint: #7c6a9c;
+    --danger: #f87171;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --radius: 22px;
+    --radius-sm: 14px;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #2d1252 0%, #1a0b2e 45%, #0d0618 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 10px 10px 40px;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle 340px at 15% 8%, rgba(168, 85, 247, 0.16), transparent 70%),
+      radial-gradient(circle 300px at 88% 22%, rgba(124, 58, 237, 0.13), transparent 70%),
+      radial-gradient(circle 280px at 50% 95%, rgba(192, 132, 252, 0.09), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgFloat 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgFloat {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    50% { transform: translate(2%, -1%) scale(1.04); opacity: 0.85; }
+    100% { transform: translate(-2%, 1%) scale(1.02); opacity: 0.95; }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ===== GLASS CARD ===== */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 40%, transparent 60%, rgba(168,85,247,0.05) 100%);
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .glass.pressable:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border-color: rgba(168, 85, 247, 0.35);
+  }
+
+  .glass.pressable:active::after {
+    opacity: 1;
+  }
+
+  /* ===== APPEAR ANIMATION ===== */
+  .appear {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    animation: appearIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes appearIn {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      filter: blur(6px);
+    }
+    60% {
+      opacity: 1;
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  .appear:nth-child(1) { animation-delay: 0.04s; }
+  .appear:nth-child(2) { animation-delay: 0.12s; }
+  .appear:nth-child(3) { animation-delay: 0.2s; }
+  .appear:nth-child(4) { animation-delay: 0.28s; }
+  .appear:nth-child(5) { animation-delay: 0.36s; }
+  .appear:nth-child(6) { animation-delay: 0.44s; }
+  .appear:nth-child(7) { animation-delay: 0.52s; }
+  .appear:nth-child(8) { animation-delay: 0.6s; }
+
+  /* ===== HEADER ===== */
+  .header {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .school-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    background: linear-gradient(135deg, #e9d5ff, #c084fc, #e9d5ff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+    animation: shimmerText 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmerText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .group-switch {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--glass-border);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .group-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    font-family: inherit;
+    position: relative;
+    z-index: 1;
+  }
+
+  .group-btn.active {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 2px 12px var(--accent-glow);
+    transform: scale(1.06);
+    animation: groupPulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes groupPulse {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1.06); }
+  }
+
+  .header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .clock-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  /* ===== CLOCK: плавный, без исчезновения ===== */
+  .clock-time {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, #d8b4fe, #fff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: clockShimmer 3s ease-in-out infinite;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  @keyframes clockShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .clock-time .colon {
+    display: inline-block;
+    color: var(--accent-soft);
+    -webkit-text-fill-color: var(--accent-soft);
+    transition: opacity 0.6s ease;
+  }
+
+  .clock-time .sec {
+    font-size: 17px;
+    color: var(--accent-soft);
+    -webkit-text-fill-color: var(--accent-soft);
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .clock-date {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+  }
+
+  .year-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    animation: badgeGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes badgeGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(168,85,247,0); }
+    50% { box-shadow: 0 0 12px rgba(168,85,247,0.3); }
+  }
+
+  /* ===== MAIN WIDGET ===== */
+  .main-widget {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .current-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulseDot 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px var(--accent); }
+    50% { opacity: 0.4; transform: scale(0.65); box-shadow: 0 0 14px var(--accent); }
+  }
+
+  .current-room {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: opacity 0.3s ease;
+  }
+
+  .current-lesson {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    min-height: 18px;
+    transition: opacity 0.3s ease;
+  }
+
+  .current-time {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+  }
+
+  .timer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2px;
+  }
+
+  .timer-svg {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+  }
+
+  .timer-svg circle {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .timer-bg {
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 6;
+  }
+
+  .timer-fg {
+    stroke: url(#timerGrad);
+    stroke-width: 6;
+    transition: stroke-dashoffset 1s linear;
+    filter: drop-shadow(0 0 4px rgba(168,85,247,0.5));
+  }
+
+  .timer-center {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .timer-center .timer-svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .timer-num {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-lesson {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.3;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+  }
+
+  .next-lesson strong {
+    color: var(--accent-soft);
+    font-weight: 700;
+  }
+
+  /* right lesson list */
+  .day-lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 2px;
+    scroll-behavior: smooth;
+  }
+
+  .day-lessons::-webkit-scrollbar { width: 3px; }
+  .day-lessons::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.4); border-radius: 4px; }
+
+  .lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 11px;
+    animation: lessonRowIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes lessonRowIn {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .lesson-row.now {
+    background: rgba(168, 85, 247, 0.18);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.18);
+    animation: lessonRowIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+               nowGlow 2.5s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes nowGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(168, 85, 247, 0.18); }
+    50% { box-shadow: 0 0 22px rgba(168, 85, 247, 0.4); }
+  }
+
+  .lesson-num {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lesson-row.now .lesson-num {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.1);
+  }
+
+  .lesson-name {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lesson-room {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    background: rgba(168, 85, 247, 0.14);
+    padding: 2px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    letter-spacing: 0.2px;
+  }
+
+  .section-title svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--accent-soft);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .glass:hover .section-title svg,
+  .glass:active .section-title svg {
+    transform: rotate(8deg) scale(1.12);
+  }
+
+  /* ===== DAY SWITCHER ===== */
+  .day-switch {
+    display: flex;
+    gap: 5px;
+    padding: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .day-switch::-webkit-scrollbar { display: none; }
+
+  .day-btn {
+    flex: 1;
+    min-width: 40px;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    position: relative;
+  }
+
+  .day-btn.active {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 14px var(--accent-glow);
+    transform: scale(1.08);
+    animation: dayPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes dayPop {
+    0% { transform: scale(0.9); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1.08); }
+  }
+
+  .day-btn:active { transform: scale(0.9); }
+
+  /* ===== CARD PADDING ===== */
+  .card-pad {
+    padding: 14px 16px;
+  }
+
+  /* ===== HOMEWORK ===== */
+  .hw-add {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hw-input, .hw-select {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+    color: var(--text);
+    font-size: 12px;
+    padding: 9px 11px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    min-width: 0;
+  }
+
+  .hw-input:focus, .hw-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    transform: scale(1.01);
+  }
+
+  .hw-input::placeholder { color: var(--text-faint); }
+
+  .hw-select {
+    flex: 0 0 34%;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b9a5d9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    padding-right: 26px;
+  }
+
+  .hw-select option {
+    background: #1a0b2e;
+    color: var(--text);
+  }
+
+  .hw-input { flex: 1; }
+
+  .btn-add {
+    flex-shrink: 0;
+    width: 38px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+    box-shadow: 0 3px 12px var(--accent-glow);
+  }
+
+  .btn-add:active { transform: scale(0.86) rotate(-90deg); }
+
+  .btn-add svg {
+    width: 17px;
+    height: 17px;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .btn-add:hover svg { transform: rotate(90deg); }
+
+  .hw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hw-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border);
+    transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: hwIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes hwIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.94); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  .hw-item.done { opacity: 0.55; transform: scale(0.98); }
+
+  .hw-item.done .hw-text {
+    text-decoration: line-through;
+    color: var(--text-faint);
+  }
+
+  .hw-item:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    background: rgba(168, 85, 247, 0.06);
+  }
+
+  .hw-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+    border: 1.5px solid var(--text-faint);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .hw-item.done .hw-check {
+    background: var(--success);
+    border-color: var(--success);
+    transform: scale(1.12);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+  }
+
+  .hw-check svg {
+    width: 12px;
+    height: 12px;
+    stroke: #fff;
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .hw-item.done .hw-check svg {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .hw-content { flex: 1; min-width: 0; }
+
+  .hw-subject {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hw-text {
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-answer {
+    flex-shrink: 0;
+    border: none;
+    background: rgba(168, 85, 247, 0.18);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: var(--accent-soft);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .btn-answer:active {
+    transform: scale(0.88);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .hw-empty {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-faint);
+    padding: 14px 0;
+    font-style: italic;
+    animation: appearIn 0.5s ease;
+  }
+
+  .hw-del {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.24s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .hw-del:active {
+    transform: scale(0.82) rotate(90deg);
+    color: var(--danger);
+  }
+
+  .hw-del svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  /* ===== REMINDERS ===== */
+  .rem-add {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .rem-time {
+    flex: 0 0 96px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+    color: var(--text);
+    font-size: 12px;
+    padding: 9px 8px;
+    font-family: inherit;
+    outline: none;
+    color-scheme: dark;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .rem-time:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+  }
+
+  .rem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rem-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 11px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: hwIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .rem-item.ringing {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    animation: ringPulse 0.8s ease-in-out infinite;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.35); }
+    50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(251, 191, 36, 0.55); }
+  }
+
+  .rem-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: rgba(168, 85, 247, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .rem-item.ringing .rem-icon {
+    animation: bellShake 0.5s ease-in-out infinite;
+    background: rgba(251, 191, 36, 0.3);
+  }
+
+  @keyframes bellShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-14deg); }
+    75% { transform: rotate(14deg); }
+  }
+
+  .rem-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--accent-soft);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rem-item.ringing .rem-icon svg { stroke: var(--warning); }
+
+  .rem-info { flex: 1; min-width: 0; }
+
+  .rem-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rem-time-label {
+    font-size: 10.5px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  /* ===== CALCULATOR ===== */
+  .calc-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 13px;
+    padding: 4px;
+  }
+
+  .calc-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+  }
+
+  .calc-tab.active {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 2px 10px var(--accent-glow);
+    transform: scale(1.03);
+  }
+
+  .calc-display {
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: right;
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    margin-bottom: 10px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow-x: auto;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease;
+  }
+
+  .calc-display.pulse {
+    animation: displayPulse 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes displayPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); box-shadow: 0 0 18px rgba(168,85,247,0.3); }
+    100% { transform: scale(1); }
+  }
+
+  .calc-display::-webkit-scrollbar { display: none; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .calc-btn {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 13px 0;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(168,85,247,0.3), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .calc-btn:active {
+    transform: scale(0.86);
+    background: rgba(168, 85, 247, 0.3);
+  }
+
+  .calc-btn:active::before { opacity: 1; }
+
+  .calc-btn.op {
+    background: rgba(168, 85, 247, 0.16);
+    color: var(--accent-soft);
+  }
+
+  .calc-btn.eq {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 3px 12px var(--accent-glow);
+  }
+
+  .calc-btn.eq:active { box-shadow: 0 0 24px var(--accent-glow); }
+
+  .calc-btn.fn { color: var(--warning); font-size: 15px; }
+
+  /* GPA mode */
+  .gpa-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gpa-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .gpa-btn {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 800;
+    padding: 13px 0;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+  }
+
+  .gpa-btn:active { transform: scale(0.86); }
+
+  .gpa-btn[data-grade="5"] { color: #4ade80; }
+  .gpa-btn[data-grade="4"] { color: #60a5fa; }
+  .gpa-btn[data-grade="3"] { color: #fbbf24; }
+  .gpa-btn[data-grade="2"] { color: #f87171; }
+
+  .gpa-grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 28px;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+  }
+
+  .gpa-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease;
+    animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+    60% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .gpa-chip:active {
+    transform: scale(0.78);
+    background: rgba(248, 113, 113, 0.35);
+  }
+
+  .gpa-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 13px;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .gpa-result.update {
+    animation: resultBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes resultBounce {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.05); box-shadow: 0 0 18px rgba(168,85,247,0.35); }
+    100% { transform: scale(1); }
+  }
+
+  .gpa-result-label {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .gpa-result-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gpa-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-small {
+    flex: 1;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 9px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+  }
+
+  .btn-small:active {
+    transform: scale(0.9);
+    background: rgba(168, 85, 247, 0.25);
+    color: var(--text);
+  }
+
+  /* ===== WEATHER ===== */
+  .weather-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .weather-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.14);
+    border-radius: 18px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: weatherFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes weatherFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+  }
+
+  .weather-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--accent-soft);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .weather-temp {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, #c084fc, #fff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: clockShimmer 4s ease-in-out infinite;
+  }
+
+  .weather-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .weather-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  .weather-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .weather-meta svg {
+    width: 11px;
+    height: 11px;
+    stroke: var(--text-dim);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .aktivation {
+    padding: 10px 12px;
+    border-radius: 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    border: 1px solid;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .aktivation svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .aktivation.yes {
+    background: rgba(248, 113, 113, 0.16);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+    animation: aktYes 2s ease-in-out infinite;
+  }
+
+  @keyframes aktYes {
+    0%, 100% { box-shadow: 0 0 0 rgba(248,113,113,0); }
+    50% { box-shadow: 0 0 18px rgba(248,113,113,0.3); }
+  }
+
+  .aktivation.no {
+    background: rgba(74, 222, 128, 0.12);
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #86efac;
+  }
+
+  .aktivation.wait {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+  }
+
+  .vacation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .vac-card {
+    padding: 10px 8px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.28s ease;
+    animation: hwIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .vac-card:hover { border-color: rgba(168, 85, 247, 0.35); }
+  .vac-card:active { transform: scale(0.93); }
+
+  .vac-name {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-dim);
+    margin-bottom: 3px;
+  }
+
+  .vac-days {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent-soft);
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .vac-days.soon {
+    color: var(--warning);
+    animation: vacPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes vacPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .vac-days.today {
+    color: var(--success);
+    animation: vacToday 0.8s ease-in-out infinite;
+  }
+
+  @keyframes vacToday {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(74,222,128,0); }
+    50% { transform: scale(1.12); text-shadow: 0 0 14px rgba(74,222,128,0.6); }
+  }
+
+  .vac-sub {
+    font-size: 9px;
+    color: var(--text-faint);
+    margin-top: 2px;
+  }
+
+  .weather-updated {
+    font-size: 9.5px;
+    color: var(--text-faint);
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ===== SETTINGS ===== */
+  .btn-settings {
+    width: 100%;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+
+  .btn-settings:active {
+    transform: scale(0.95);
+    background: rgba(168, 85, 247, 0.22);
+  }
+
+  .btn-settings svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--accent-soft);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .btn-settings:hover svg { transform: rotate(90deg); }
+  .btn-settings:active svg { transform: rotate(180deg); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 2, 12, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    background: #1a0b2e;
+    border: 1px solid var(--glass-border);
+    border-radius: 26px 26px 0 0;
+    padding: 18px 16px 28px;
+    overflow-y: auto;
+    animation: slideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.6);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.4); border-radius: 4px; }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    position: sticky;
+    top: -18px;
+    background: #1a0b2e;
+    padding: 4px 0 12px;
+    z-index: 2;
+  }
+
+  .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-close:active {
+    transform: scale(0.82) rotate(90deg);
+    background: rgba(248, 113, 113, 0.25);
+  }
+
+  .modal-close svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .settings-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 13px;
+    padding: 4px;
+  }
+
+  .settings-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 9px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+  }
+
+  .settings-tab.active {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    box-shadow: 0 2px 10px var(--accent-glow);
+    transform: scale(1.03);
+  }
+
+  .settings-panel {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .settings-panel.active {
+    display: flex;
+    animation: appearIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .set-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.25s ease;
+  }
+
+  .set-row:focus-within { border-color: rgba(168, 85, 247, 0.5); }
+
+  .set-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dim);
+    width: 32px;
+    flex-shrink: 0;
+  }
+
+  .set-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 12px;
+    padding: 7px 9px;
+    font-family: inherit;
+    outline: none;
+    min-width: 0;
+    color-scheme: dark;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .set-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.18);
+  }
+
+  .set-day-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    margin-top: 6px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .set-day-title svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .set-lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 8px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.25s ease;
+  }
+
+  .set-lesson-row:focus-within { border-color: rgba(168, 85, 247, 0.5); }
+
+  .set-lesson-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    flex-shrink: 0;
+  }
+
+  .set-lesson-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 11px;
+    padding: 6px 8px;
+    font-family: inherit;
+    outline: none;
+    min-width: 0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .set-lesson-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.15);
+  }
+
+  .set-lesson-input.room {
+    flex: 0 0 70px;
+    text-align: center;
+  }
+
+  .set-save-btn {
+    margin-top: 14px;
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px var(--accent-glow);
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.24s ease;
+    font-family: inherit;
+  }
+
+  .set-save-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px var(--accent-glow);
+  }
+
+  .set-note {
+    font-size: 10px;
+    color: var(--text-faint);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px) scale(0.9);
+    background: rgba(30, 15, 55, 0.95);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 14px;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    white-space: nowrap;
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 400px) {
+    .main-widget { grid-template-columns: 1fr; }
+    .day-lessons { max-height: 180px; }
+    .clock-time { font-size: 22px; }
+    .clock-time .sec { font-size: 14px; }
+    .current-room { font-size: 24px; }
+    .school-title { font-size: 13px; }
+  }
+
+  button, .day-btn, .group-btn, .calc-btn, .gpa-btn, .hw-check {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  * {
+    scrollbar-color: rgba(168,85,247,0.4) transparent;
+    scrollbar-width: thin;
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <div class="glass header appear pressable">
+    <div class="header-top">
+      <div class="school-title">СОШ №40 • 5А класс</div>
+      <div class="group-switch">
+        <button class="group-btn active" data-group="1">1 группа</button>
+        <button class="group-btn" data-group="2">2 группа</button>
+      </div>
+    </div>
+    <div class="header-bottom">
+      <div class="clock-block">
+        <div class="clock-time" id="clockTime"></div>
+        <div class="clock-date" id="clockDate">—</div>
+      </div>
+      <div class="year-badge">2026/2027 уч.г.</div>
+    </div>
+  </div>
+
+  <!-- MAIN WIDGET -->
+  <div class="glass main-widget appear pressable" id="mainWidget">
+    <div class="current-block">
+      <div class="status-label" id="statusLabel">
+        <span class="status-dot"></span>
+        <span id="statusText">Загрузка…</span>
+      </div>
+      <div class="current-room" id="currentRoom">—</div>
+      <div class="current-lesson" id="currentLesson">—</div>
+      <div class="current-time" id="currentTime">—</div>
+      <div class="timer-row">
+        <div class="timer-center">
+          <svg class="timer-svg" viewBox="0 0 62 62">
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle class="timer-bg" cx="31" cy="31" r="26"/>
+            <circle class="timer-fg" cx="31" cy="31" r="26" id="timerFg" stroke-dasharray="163.36" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-num" id="timerNum">0</div>
+        </div>
+        <div class="next-lesson" id="nextLesson">—</div>
+      </div>
+    </div>
+    <div class="day-lessons" id="dayLessons"></div>
+  </div>
+
+  <!-- DAY SWITCHER -->
+  <div class="glass day-switch appear" id="daySwitch"></div>
+
+  <!-- HOMEWORK -->
+  <div class="glass card-pad appear pressable" id="hwCard">
+    <div class="section-head">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Домашнее задание
+      </div>
+    </div>
+    <div class="hw-add">
+      <select class="hw-select" id="hwSubject"></select>
+      <input class="hw-input" id="hwTask" placeholder="Задание…" maxlength="80">
+      <button class="btn-add" id="hwAddBtn">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+    <div class="hw-list" id="hwList"></div>
+  </div>
+
+  <!-- REMINDERS -->
+  <div class="glass card-pad appear pressable" id="remCard">
+    <div class="section-head">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Напоминалки
+      </div>
+    </div>
+    <div class="rem-add">
+      <input type="time" class="rem-time" id="remTime" value="08:00">
+      <input class="hw-input" id="remText" placeholder="О чём напомнить…" maxlength="60">
+      <button class="btn-add" id="remAddBtn">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+    <div class="rem-list" id="remList"></div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="glass card-pad appear pressable" id="calcCard">
+    <div class="section-head">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="18" x2="8" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        Калькулятор
+      </div>
+    </div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" data-mode="calc">Обычный</button>
+      <button class="calc-tab" data-mode="gpa">Средний балл</button>
+    </div>
+
+    <!-- Calc mode -->
+    <div id="calcMode">
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-grid" id="calcGrid">
+        <button class="calc-btn fn" data-action="clear">C</button>
+        <button class="calc-btn fn" data-action="back">⌫</button>
+        <button class="calc-btn op" data-action="percent">%</button>
+        <button class="calc-btn op" data-action="div">÷</button>
+
+        <button class="calc-btn" data-num="7">7</button>
+        <button class="calc-btn" data-num="8">8</button>
+        <button class="calc-btn" data-num="9">9</button>
+        <button class="calc-btn op" data-action="mul">×</button>
+
+        <button class="calc-btn" data-num="4">4</button>
+        <button class="calc-btn" data-num="5">5</button>
+        <button class="calc-btn" data-num="6">6</button>
+        <button class="calc-btn op" data-action="sub">−</button>
+
+        <button class="calc-btn" data-num="1">1</button>
+        <button class="calc-btn" data-num="2">2</button>
+        <button class="calc-btn" data-num="3">3</button>
+        <button class="calc-btn op" data-action="add">+</button>
+
+        <button class="calc-btn" data-num="0" style="grid-column: span 2;">0</button>
+        <button class="calc-btn" data-num=".">.</button>
+        <button class="calc-btn eq" data-action="eq">=</button>
+      </div>
+    </div>
+
+    <!-- GPA mode -->
+    <div id="gpaMode" style="display:none;">
+      <div class="gpa-area">
+        <div class="gpa-buttons">
+          <button class="gpa-btn" data-grade="5">5</button>
+          <button class="gpa-btn" data-grade="4">4</button>
+          <button class="gpa-btn" data-grade="3">3</button>
+          <button class="gpa-btn" data-grade="2">2</button>
+        </div>
+        <div class="gpa-grades" id="gpaGrades"></div>
+        <div class="gpa-result" id="gpaResultBox">
+          <span class="gpa-result-label">Итоговая оценка</span>
+          <span class="gpa-result-value" id="gpaResult">—</span>
+        </div>
+        <div class="gpa-actions">
+          <button class="btn-small" id="gpaClear">Очистить</button>
+          <button class="btn-small" id="gpaRemoveLast">Убрать последнюю</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="glass card-pad appear pressable" id="weatherCard">
+    <div class="section-head">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        Погода • Якутск
+      </div>
+    </div>
+    <div class="weather-main">
+      <div class="weather-icon" id="weatherIcon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </div>
+      <div>
+        <div class="weather-temp" id="weatherTemp">—</div>
+        <div class="weather-desc" id="weatherDesc">Загрузка…</div>
+        <div class="weather-meta" id="weatherMeta"></div>
+      </div>
+    </div>
+    <div class="aktivation" id="aktivation">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="aktivationText">Проверка актировки…</span>
+    </div>
+    <div class="vacation-grid" id="vacationGrid"></div>
+    <div class="weather-updated" id="weatherUpdated"></div>
+  </div>
+
+  <!-- SETTINGS BUTTON -->
+  <button class="btn-settings appear" id="openSettings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Настроить
+  </button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Настройки</div>
+      <button class="modal-close" id="closeSettings">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-tabs">
+      <button class="settings-tab active" data-tab="bells">Звонки</button>
+      <button class="settings-tab" data-tab="lessons">Уроки</button>
+      <button class="settings-tab" data-tab="rooms">Кабинеты</button>
+    </div>
+
+    <div class="settings-panel active" id="panel-bells">
+      <div id="bellsEditor"></div>
+      <button class="set-save-btn" id="saveBells">Сохранить звонки</button>
+      <div class="set-note">Время в формате ЧЧ:ММ. Сохраняется в браузере.</div>
+    </div>
+
+    <div class="settings-panel" id="panel-lessons">
+      <div id="lessonsEditor"></div>
+      <button class="set-save-btn" id="saveLessons">Сохранить уроки</button>
+      <div class="set-note">Редактирование названий уроков по дням. Пустое поле — урок убирается.</div>
+    </div>
+
+    <div class="settings-panel" id="panel-rooms">
+      <div id="roomsEditor"></div>
+      <button class="set-save-btn" id="saveRooms">Сохранить кабинеты</button>
+      <div class="set-note">Для Труда и Ин.яза можно указать кабинеты для 1 и 2 группы через запятую: «237, 113».</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  const DAYS_FULL = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+
+  const DEFAULT_BELLS = [
+    { start: '08:30', end: '09:10' },
+    { start: '09:20', end: '10:00' },
+    { start: '10:20', end: '11:00' },
+    { start: '11:20', end: '12:00' },
+    { start: '12:10', end: '12:50' },
+    { start: '13:00', end: '13:40' }
+  ];
+
+  const DEFAULT_LESSONS = {
+    'Пн': [
+      { name: 'РОВ', room: '331' },
+      { name: 'Математика', room: '104' },
+      { name: 'История', room: '228' },
+      { name: 'Русский язык', room: '325' },
+      { name: 'Физ-ра', room: 'Спортзал' },
+      { name: 'ИЗО', room: '111' }
+    ],
+    'Вт': [
+      { name: 'Родная (як) лит', room: '333' },
+      { name: 'Физ-ра', room: 'Спортзал' },
+      { name: 'Математика', room: '104' },
+      { name: 'Русский язык', room: '325' },
+      { name: 'Занимат физика', room: '331' }
+    ],
+    'Ср': [
+      { name: 'Математика', room: '104' },
+      { name: 'Литература', room: '326' },
+      { name: 'Русский язык', room: '325' },
+      { name: 'Родной (як) язык', room: '331' },
+      { name: 'ДНКР', room: '333' },
+      { name: 'Ин.яз.', room: '194, 299', room1: '194', room2: '299' }
+    ],
+    'Чт': [
+      { name: 'Русский язык', room: '325' },
+      { name: 'История', room: '228' },
+      { name: 'Литература', room: '326' },
+      { name: 'Математика', room: '104' },
+      { name: 'География', room: '233' }
+    ],
+    'Пт': [
+      { name: 'Биология', room: '329' },
+      { name: 'Математика', room: '104' },
+      { name: 'Труд', room: '237, 113', room1: '237', room2: '113' },
+      { name: 'Русский язык', room: '325' },
+      { name: 'Музыка', room: '235' },
+      { name: 'Родной (як) язык', room: '331' }
+    ],
+    'Сб': [
+      { name: 'Занимат мат', room: '104' },
+      { name: 'Труд', room: '237, 113', room1: '237', room2: '113' },
+      { name: 'Ин.яз.', room: '194, 299', room1: '194', room2: '299' },
+      { name: 'Литература', room: '326' },
+      { name: 'История', room: '324' }
+    ]
+  };
+
+  const SUBJECTS = [
+    'Математика', 'Русский язык', 'Литература', 'История',
+    'Биология', 'География', 'ИЗО', 'Музыка',
+    'Труд', 'Физ-ра', 'Ин.яз.', 'Родной язык', 'Родная лит',
+    'РОВ', 'ДНКР', 'Занимат мат', 'Занимат физика', 'Другое'
+  ];
+
+  const VACATIONS = [
+    { name: 'Зимние', date: '2026-12-31' },
+    { name: 'Весенние', date: '2027-03-27' },
+    { name: 'Летние', date: '2027-05-27' }
+  ];
+
+  const STORAGE_KEY = 'school40_5a_v1';
+
+  let state = {
+    group: 1,
+    selectedDay: 0,
+    bells: JSON.parse(JSON.stringify(DEFAULT_BELLS)),
+    lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+    homework: {},
+    reminders: [],
+    gpaGrades: []
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved.group === 1 || saved.group === 2) state.group = saved.group;
+        if (typeof saved.selectedDay === 'number' && saved.selectedDay >= 0 && saved.selectedDay <= 5) {
+          state.selectedDay = saved.selectedDay;
+        }
+        if (Array.isArray(saved.bells) && saved.bells.length === 6) state.bells = saved.bells;
+        if (saved.lessons && typeof saved.lessons === 'object') {
+          for (const d of DAYS) {
+            if (Array.isArray(saved.lessons[d])) state.lessons[d] = saved.lessons[d];
+          }
+        }
+        if (saved.homework && typeof saved.homework === 'object') state.homework = saved.homework;
+        if (Array.isArray(saved.reminders)) state.reminders = saved.reminders;
+        if (Array.isArray(saved.gpaGrades)) state.gpaGrades = saved.gpaGrades;
+      }
+    } catch (e) {
+      console.warn('loadState error', e);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { console.warn('saveState error', e); }
+  }
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function timeToMinutes(t) {
+    const parts = t.split(':');
+    return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+  }
+  function getNowMinutes() {
+    const now = new Date();
+    return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  }
+  function getTodayDayIndex() {
+    const d = new Date().getDay();
+    if (d === 0) return -1;
+    return d - 1;
+  }
+  function getRoomForGroup(lesson) {
+    if (!lesson) return '—';
+    if (lesson.room1 && lesson.room2) {
+      return state.group === 1 ? lesson.room1 : lesson.room2;
+    }
+    return lesson.room || '—';
+  }
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ============================================================
+     CLOCK — простая, плавная, без исчезновения цифр
+     Каждую секунду обновляется только текстовое содержимое.
+     CSS-градиент на тексте остаётся плавно переливающимся.
+  ============================================================ */
+
+  let lastClockStr = '';
+
+  function updateClock() {
+    const now = new Date();
+    const h = pad2(now.getHours());
+    const m = pad2(now.getMinutes());
+    const s = pad2(now.getSeconds());
+    const clockStr = h + ':' + m + ':' + s;
+
+    if (clockStr !== lastClockStr) {
+      lastClockStr = clockStr;
+      const el = document.getElementById('clockTime');
+      el.innerHTML =
+        h +
+        '<span class="colon">:</span>' +
+        m +
+        '<span class="sec"><span class="colon">:</span>' + s + '</span>';
+    }
+
+    const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    const days = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+    const dateStr = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+    const dateEl = document.getElementById('clockDate');
+    if (dateEl.textContent !== dateStr) dateEl.textContent = dateStr;
+  }
+
+  /* ============================================================
+     BELL TIMER & CURRENT STATUS
+  ============================================================ */
+
+  const CIRCUMFERENCE = 2 * Math.PI * 26;
+  let lastStatusKey = '';
+  let lastTimerMinutes = -1;
+  let lastRoomText = '';
+
+  function updateMainWidget() {
+    const nowMin = getNowMinutes();
+    const bells = state.bells;
+    const viewDayIdx = state.selectedDay;
+    const viewDay = DAYS[viewDayIdx];
+
+    let statusText = 'Ожидание';
+    let currentRoom = '—';
+    let currentLesson = '—';
+    let currentTimeStr = '—';
+    let timerMinutes = 0;
+    let timerFraction = 0;
+    let nextLessonText = '—';
+    let activeLessonIdx = -1;
+
+    const todayDayIdx = getTodayDayIndex();
+    const todayLessons = todayDayIdx >= 0 ? (state.lessons[DAYS[todayDayIdx]] || []) : [];
+    let statusLessons = todayLessons;
+
+    if (todayDayIdx < 0) {
+      statusText = 'Выходной';
+      currentRoom = '—';
+      currentLesson = 'Сегодня выходной';
+      currentTimeStr = 'Отдыхай!';
+      nextLessonText = 'Завтра в школу';
+    } else {
+      let found = false;
+      for (let i = 0; i < bells.length; i++) {
+        const start = timeToMinutes(bells[i].start);
+        const end = timeToMinutes(bells[i].end);
+        if (nowMin >= start && nowMin < end) {
+          found = true;
+          activeLessonIdx = i;
+          const lesson = statusLessons[i];
+          statusText = 'Идёт урок';
+          currentRoom = lesson ? getRoomForGroup(lesson) : '—';
+          currentLesson = lesson ? lesson.name : '—';
+          currentTimeStr = bells[i].start + ' – ' + bells[i].end;
+          const remaining = end - nowMin;
+          timerMinutes = Math.ceil(remaining);
+          timerFraction = remaining / (end - start);
+          const nextLesson = statusLessons[i + 1];
+          if (nextLesson) {
+            nextLessonText = 'Следующий: <strong>' + nextLesson.name + '</strong> • ' + getRoomForGroup(nextLesson);
+          } else {
+            nextLessonText = 'Следующий: <strong>конец уроков</strong>';
+          }
+          break;
+        }
+      }
+      if (!found) {
+        for (let i = 0; i < bells.length - 1; i++) {
+          const breakStart = timeToMinutes(bells[i].end);
+          const breakEnd = timeToMinutes(bells[i + 1].start);
+          if (nowMin >= breakStart && nowMin < breakEnd) {
+            found = true;
+            const nextLesson = statusLessons[i + 1];
+            statusText = 'Перемена';
+            currentRoom = nextLesson ? getRoomForGroup(nextLesson) : '—';
+            currentLesson = nextLesson ? 'Далее: ' + nextLesson.name : '—';
+            currentTimeStr = bells[i].end + ' – ' + bells[i + 1].start;
+            const remaining = breakEnd - nowMin;
+            timerMinutes = Math.ceil(remaining);
+            timerFraction = remaining / (breakEnd - breakStart);
+            nextLessonText = nextLesson
+              ? 'Следующий: <strong>' + nextLesson.name + '</strong> • ' + getRoomForGroup(nextLesson)
+              : 'Следующий: <strong>—</strong>';
+            break;
+          }
+        }
+      }
+      if (!found) {
+        const firstStart = timeToMinutes(bells[0].start);
+        if (nowMin < firstStart) {
+          statusText = 'До начала';
+          currentRoom = '—';
+          currentLesson = 'Уроки ещё не начались';
+          currentTimeStr = 'Начало в ' + bells[0].start;
+          const remaining = firstStart - nowMin;
+          timerMinutes = Math.ceil(remaining);
+          timerFraction = 1;
+          const firstLesson = statusLessons[0];
+          nextLessonText = firstLesson
+            ? 'Первый: <strong>' + firstLesson.name + '</strong> • ' + getRoomForGroup(firstLesson)
+            : 'Первый: <strong>—</strong>';
+        } else {
+          statusText = 'Уроки окончены';
+          currentRoom = '—';
+          currentLesson = 'Можно отдыхать';
+          currentTimeStr = 'Последний звонок в ' + bells[bells.length - 1].end;
+          nextLessonText = 'Домашнее задание ждёт!';
+        }
+      }
+    }
+
+    const statusTextEl = document.getElementById('statusText');
+    if (statusTextEl.textContent !== statusText) statusTextEl.textContent = statusText;
+
+    const roomEl = document.getElementById('currentRoom');
+    if (lastRoomText !== currentRoom) {
+      roomEl.textContent = currentRoom;
+      lastRoomText = currentRoom;
+    }
+
+    const lessonEl = document.getElementById('currentLesson');
+    if (lessonEl.textContent !== currentLesson) lessonEl.textContent = currentLesson;
+
+    document.getElementById('currentTime').textContent = currentTimeStr;
+    document.getElementById('nextLesson').innerHTML = nextLessonText;
+
+    const fg = document.getElementById('timerFg');
+    const offset = CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, timerFraction)));
+    fg.style.strokeDashoffset = offset;
+
+    const timerNumEl = document.getElementById('timerNum');
+    const numText = timerMinutes > 0 ? String(timerMinutes) : '0';
+    if (timerNumEl.textContent !== numText) timerNumEl.textContent = numText;
+    lastTimerMinutes = timerMinutes;
+
+    const statusKey = viewDay + '|' + activeLessonIdx + '|' + todayDayIdx + '|' + state.group;
+    if (statusKey !== lastStatusKey) {
+      lastStatusKey = statusKey;
+      renderDayLessons(viewDay, activeLessonIdx, todayDayIdx, nowMin);
+    }
+  }
+
+  function renderDayLessons(day, activeLessonIdx, todayDayIdx, nowMin) {
+    const container = document.getElementById('dayLessons');
+    const lessons = state.lessons[day] || [];
+    if (!lessons.length) {
+      container.innerHTML = '<div class="hw-empty">Нет уроков</div>';
+      return;
+    }
+    const isToday = (DAYS.indexOf(day) === todayDayIdx);
+    let html = '';
+    for (let i = 0; i < lessons.length; i++) {
+      const l = lessons[i];
+      const isNow = isToday && i === activeLessonIdx;
+      const delay = (i * 0.04).toFixed(2);
+      html += '<div class="lesson-row' + (isNow ? ' now' : '') + '" style="animation-delay:' + delay + 's">';
+      html += '<span class="lesson-num">' + (i + 1) + '</span>';
+      html += '<span class="lesson-name">' + escapeHtml(l.name) + '</span>';
+      html += '<span class="lesson-room">' + escapeHtml(getRoomForGroup(l)) + '</span>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  /* ============================================================
+     DAY SWITCHER
+  ============================================================ */
+
+  function renderDaySwitcher() {
+    const container = document.getElementById('daySwitch');
+    let html = '';
+    for (let i = 0; i < DAYS.length; i++) {
+      const active = i === state.selectedDay ? ' active' : '';
+      html += '<button class="day-btn' + active + '" data-day="' + i + '">' + DAYS[i] + '</button>';
+    }
+    container.innerHTML = html;
+    container.querySelectorAll('.day-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedDay = parseInt(btn.dataset.day, 10);
+        lastStatusKey = '';
+        saveState();
+        renderDaySwitcher();
+        renderHomework();
+        updateMainWidget();
+        populateHwSubjects();
+      });
+    });
+  }
+
+  /* ============================================================
+     HOMEWORK
+  ============================================================ */
+
+  function getHomeworkForDay(day) {
+    if (!state.homework[day]) state.homework[day] = [];
+    return state.homework[day];
+  }
+
+  function populateHwSubjects() {
+    const sel = document.getElementById('hwSubject');
+    const currentDay = DAYS[state.selectedDay];
+    const lessons = state.lessons[currentDay] || [];
+    const daySubjects = lessons.map(l => l.name);
+    const all = [];
+    const seen = new Set();
+    for (const s of daySubjects) { if (!seen.has(s)) { seen.add(s); all.push(s); } }
+    for (const s of SUBJECTS) { if (!seen.has(s)) { seen.add(s); all.push(s); } }
+    let html = '';
+    for (const s of all) html += '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+    sel.innerHTML = html;
+  }
+
+  function renderHomework() {
+    const day = DAYS[state.selectedDay];
+    const list = getHomeworkForDay(day);
+    const container = document.getElementById('hwList');
+    if (!list.length) {
+      container.innerHTML = '<div class="hw-empty">На этот день ДЗ не задано — добавь первым!</div>';
+      return;
+    }
+    let html = '';
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      const doneClass = item.done ? ' done' : '';
+      const googleQuery = encodeURIComponent('ГДЗ 5 класс ' + item.subject + ' ' + item.task);
+      const delay = (i * 0.05).toFixed(2);
+      html += '<div class="hw-item' + doneClass + '" data-id="' + item.id + '" style="animation-delay:' + delay + 's">';
+      html += '<button class="hw-check" data-action="toggle">';
+      html += '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+      html += '</button>';
+      html += '<div class="hw-content">';
+      html += '<div class="hw-subject">' + escapeHtml(item.subject) + '</div>';
+      html += '<div class="hw-text">' + escapeHtml(item.task) + '</div>';
+      html += '</div>';
+      html += '<a class="btn-answer" href="https://www.google.com/search?q=' + googleQuery + '" target="_blank" rel="noopener">Ответ</a>';
+      html += '<button class="hw-del" data-action="delete">';
+      html += '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      html += '</button>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+    container.querySelectorAll('.hw-item').forEach(el => {
+      const id = el.dataset.id;
+      const toggleBtn = el.querySelector('[data-action="toggle"]');
+      if (toggleBtn) toggleBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleHomework(id); });
+      const delBtn = el.querySelector('[data-action="delete"]');
+      if (delBtn) delBtn.addEventListener('click', (e) => { e.stopPropagation(); deleteHomework(id); });
+    });
+  }
+
+  function toggleHomework(id) {
+    const day = DAYS[state.selectedDay];
+    const item = getHomeworkForDay(day).find(h => h.id === id);
+    if (item) { item.done = !item.done; saveState(); renderHomework(); }
+  }
+
+  function deleteHomework(id) {
+    const day = DAYS[state.selectedDay];
+    state.homework[day] = getHomeworkForDay(day).filter(h => h.id !== id);
+    saveState();
+    renderHomework();
+  }
+
+  function addHomework() {
+    const subject = document.getElementById('hwSubject').value;
+    const task = document.getElementById('hwTask').value.trim();
+    if (!task) { showToast('Введи задание'); return; }
+    const day = DAYS[state.selectedDay];
+    getHomeworkForDay(day).push({ id: uid(), subject: subject, task: task, done: false });
+    document.getElementById('hwTask').value = '';
+    saveState();
+    renderHomework();
+    showToast('Добавлено: ' + subject);
+  }
+
+  /* ============================================================
+     REMINDERS
+  ============================================================ */
+
+  function renderReminders() {
+    const container = document.getElementById('remList');
+    if (!state.reminders.length) {
+      container.innerHTML = '<div class="hw-empty">Нет напоминалок</div>';
+      return;
+    }
+    const sorted = [...state.reminders].sort((a, b) => a.time.localeCompare(b.time));
+    let html = '';
+    for (let i = 0; i < sorted.length; i++) {
+      const r = sorted[i];
+      const ring = r.ringing ? ' ringing' : '';
+      const delay = (i * 0.05).toFixed(2);
+      html += '<div class="rem-item' + ring + '" data-id="' + r.id + '" style="animation-delay:' + delay + 's">';
+      html += '<div class="rem-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>';
+      html += '<div class="rem-info">';
+      html += '<div class="rem-text">' + escapeHtml(r.text) + '</div>';
+      html += '<div class="rem-time-label">' + r.time + '</div>';
+      html += '</div>';
+      html += '<button class="hw-del" data-action="delete">';
+      html += '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      html += '</button>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+    container.querySelectorAll('.rem-item').forEach(el => {
+      const id = el.dataset.id;
+      const del = el.querySelector('[data-action="delete"]');
+      if (del) del.addEventListener('click', () => {
+        state.reminders = state.reminders.filter(r => r.id !== id);
+        saveState();
+        renderReminders();
+      });
+    });
+  }
+
+  function addReminder() {
+    const time = document.getElementById('remTime').value;
+    const text = document.getElementById('remText').value.trim();
+    if (!time) { showToast('Укажи время'); return; }
+    if (!text) { showToast('Введи текст напоминания'); return; }
+    state.reminders.push({ id: uid(), time: time, text: text, ringing: false });
+    document.getElementById('remText').value = '';
+    saveState();
+    renderReminders();
+    showToast('Напоминание добавлено');
+  }
+
+  /* ============================================================
+     AUDIO
+  ============================================================ */
+
+  let audioCtx = null;
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { console.warn('AudioContext not available', e); }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playReminderSound() {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const frequencies = [880, 1108.73, 1318.51, 1108.73];
+    frequencies.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const startTime = now + i * 0.18;
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.28, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.2);
+    });
+  }
+
+  function checkReminders() {
+    const now = new Date();
+    const nowStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    let changed = false;
+    for (const r of state.reminders) {
+      if (r.time === nowStr && !r.ringing) {
+        r.ringing = true;
+        changed = true;
+        playReminderSound();
+        showToast('⏰ ' + r.text);
+        if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+      }
+    }
+    if (changed) { saveState(); renderReminders(); }
+    let resetChanged = false;
+    for (const r of state.reminders) {
+      if (r.ringing && r.time !== nowStr) {
+        const [rh, rm] = r.time.split(':').map(Number);
+        const remMin = rh * 60 + rm;
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        if (nowMin > remMin || nowMin < remMin - 1) {
+          r.ringing = false;
+          resetChanged = true;
+        }
+      }
+    }
+    if (resetChanged) { saveState(); renderReminders(); }
+  }
+
+  /* ============================================================
+     CALCULATOR
+  ============================================================ */
+
+  let calcState = { current: '0', previous: null, operator: null, waitingForOperand: false };
+
+  function updateCalcDisplay(pulse) {
+    const display = document.getElementById('calcDisplay');
+    let val = calcState.current;
+    if (val.length > 14) val = val.slice(0, 14);
+    display.textContent = val;
+    if (pulse) {
+      display.classList.remove('pulse');
+      void display.offsetWidth;
+      display.classList.add('pulse');
+    }
+  }
+
+  function inputDigit(digit) {
+    if (calcState.waitingForOperand) {
+      calcState.current = digit === '.' ? '0.' : digit;
+      calcState.waitingForOperand = false;
+    } else {
+      if (digit === '.') {
+        if (!calcState.current.includes('.')) calcState.current += '.';
+      } else {
+        if (calcState.current === '0') calcState.current = digit;
+        else calcState.current += digit;
+      }
+    }
+    updateCalcDisplay(false);
+  }
+
+  function inputOperator(op) {
+    const currentVal = parseFloat(calcState.current);
+    if (calcState.previous !== null && calcState.operator && !calcState.waitingForOperand) {
+      const result = calculate(calcState.previous, currentVal, calcState.operator);
+      calcState.current = formatNumber(result);
+      calcState.previous = result;
+    } else {
+      calcState.previous = currentVal;
+    }
+    calcState.operator = op;
+    calcState.waitingForOperand = true;
+    updateCalcDisplay(true);
+  }
+
+  function calculate(a, b, op) {
+    switch (op) {
+      case 'add': return a + b;
+      case 'sub': return a - b;
+      case 'mul': return a * b;
+      case 'div': return b === 0 ? NaN : a / b;
+      default: return b;
+    }
+  }
+
+  function formatNumber(n) {
+    if (!isFinite(n)) return 'Ошибка';
+    if (Number.isInteger(n)) return String(n);
+    const rounded = Math.round(n * 1e10) / 1e10;
+    return String(rounded);
+  }
+
+  function handleEquals() {
+    if (calcState.operator && calcState.previous !== null) {
+      const currentVal = parseFloat(calcState.current);
+      const result = calculate(calcState.previous, currentVal, calcState.operator);
+      calcState.current = formatNumber(result);
+      calcState.previous = null;
+      calcState.operator = null;
+      calcState.waitingForOperand = true;
+      updateCalcDisplay(true);
+    }
+  }
+
+  function handleClear() {
+    calcState = { current: '0', previous: null, operator: null, waitingForOperand: false };
+    updateCalcDisplay(true);
+  }
+
+  function handleBackspace() {
+    if (calcState.waitingForOperand) return;
+    if (calcState.current.length > 1) calcState.current = calcState.current.slice(0, -1);
+    else calcState.current = '0';
+    updateCalcDisplay(false);
+  }
+
+  function handlePercent() {
+    const val = parseFloat(calcState.current);
+    if (!isNaN(val)) {
+      calcState.current = formatNumber(val / 100);
+      updateCalcDisplay(true);
+    }
+  }
+
+  function bindCalculator() {
+    const grid = document.getElementById('calcGrid');
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.calc-btn');
+      if (!btn) return;
+      ensureAudioCtx();
+      if (btn.dataset.num !== undefined) inputDigit(btn.dataset.num);
+      else if (btn.dataset.action) {
+        const action = btn.dataset.action;
+        if (action === 'clear') handleClear();
+        else if (action === 'back') handleBackspace();
+        else if (action === 'percent') handlePercent();
+        else if (action === 'eq') handleEquals();
+        else if (['add', 'sub', 'mul', 'div'].includes(action)) inputOperator(action);
+      }
+    });
+  }
+
+  /* ============================================================
+     GPA MODE
+  ============================================================ */
+
+  let lastGpaSignature = '';
+
+  function renderGpa() {
+    const container = document.getElementById('gpaGrades');
+    if (!state.gpaGrades.length) {
+      container.innerHTML = '<span style="font-size:11px;color:var(--text-faint);font-style:italic;">Нажимай оценки 5, 4, 3, 2</span>';
+    } else {
+      let html = '';
+      for (let i = 0; i < state.gpaGrades.length; i++) {
+        html += '<span class="gpa-chip" data-idx="' + i + '">' + state.gpaGrades[i] + '</span>';
+      }
+      container.innerHTML = html;
+      container.querySelectorAll('.gpa-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const idx = parseInt(chip.dataset.idx, 10);
+          state.gpaGrades.splice(idx, 1);
+          saveState();
+          renderGpa();
+        });
+      });
+    }
+    const resultEl = document.getElementById('gpaResult');
+    const box = document.getElementById('gpaResultBox');
+    const sig = state.gpaGrades.join(',');
+    if (sig !== lastGpaSignature) {
+      lastGpaSignature = sig;
+      if (state.gpaGrades.length === 0) {
+        resultEl.textContent = '—';
+      } else {
+        const sum = state.gpaGrades.reduce((a, b) => a + b, 0);
+        const avg = sum / state.gpaGrades.length;
+        const finalGrade = Math.round(avg);
+        resultEl.textContent = finalGrade + ' (' + avg.toFixed(2) + ')';
+      }
+      if (box) {
+        box.classList.remove('update');
+        void box.offsetWidth;
+        box.classList.add('update');
+      }
+    }
+  }
+
+  function bindGpa() {
+    document.querySelectorAll('.gpa-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grade = parseInt(btn.dataset.grade, 10);
+        state.gpaGrades.push(grade);
+        saveState();
+        renderGpa();
+        ensureAudioCtx();
+      });
+    });
+    document.getElementById('gpaClear').addEventListener('click', () => {
+      state.gpaGrades = [];
+      saveState();
+      renderGpa();
+    });
+    document.getElementById('gpaRemoveLast').addEventListener('click', () => {
+      state.gpaGrades.pop();
+      saveState();
+      renderGpa();
+    });
+  }
+
+  function bindCalcTabs() {
+    document.querySelectorAll('.calc-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const mode = tab.dataset.mode;
+        document.getElementById('calcMode').style.display = mode === 'calc' ? 'block' : 'none';
+        document.getElementById('gpaMode').style.display = mode === 'gpa' ? 'block' : 'none';
+      });
+    });
+  }
+
+  /* ============================================================
+     WEATHER & AKTIVATION
+  ============================================================ */
+
+  const WEATHER_FALLBACK = { temp: -32, wind: 2, code: 1, desc: 'Малооблачно (оффлайн)' };
+
+  const WEATHER_CODES = {
+    0: { desc: 'Ясно', icon: 'sun' },
+    1: { desc: 'Малооблачно', icon: 'sun' },
+    2: { desc: 'Облачно', icon: 'cloud' },
+    3: { desc: 'Пасмурно', icon: 'cloud' },
+    45: { desc: 'Туман', icon: 'fog' },
+    48: { desc: 'Иней', icon: 'fog' },
+    51: { desc: 'Морось', icon: 'rain' },
+    53: { desc: 'Морось', icon: 'rain' },
+    55: { desc: 'Морось', icon: 'rain' },
+    56: { desc: 'Ледяная морось', icon: 'rain' },
+    57: { desc: 'Ледяная морось', icon: 'rain' },
+    61: { desc: 'Небольшой дождь', icon: 'rain' },
+    63: { desc: 'Дождь', icon: 'rain' },
+    65: { desc: 'Сильный дождь', icon: 'rain' },
+    66: { desc: 'Ледяной дождь', icon: 'rain' },
+    67: { desc: 'Ледяной дождь', icon: 'rain' },
+    71: { desc: 'Небольшой снег', icon: 'snow' },
+    73: { desc: 'Снег', icon: 'snow' },
+    75: { desc: 'Сильный снег', icon: 'snow' },
+    77: { desc: 'Снежные зёрна', icon: 'snow' },
+    80: { desc: 'Ливень', icon: 'rain' },
+    81: { desc: 'Ливень', icon: 'rain' },
+    82: { desc: 'Сильный ливень', icon: 'rain' },
+    85: { desc: 'Снегопад', icon: 'snow' },
+    86: { desc: 'Сильный снегопад', icon: 'snow' },
+    95: { desc: 'Гроза', icon: 'storm' },
+    96: { desc: 'Гроза с градом', icon: 'storm' },
+    99: { desc: 'Сильная гроза', icon: 'storm' }
+  };
+
+  const ICON_SVG = {
+    sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+    rain: '<svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><line x1="8" y1="21" x2="8" y2="23"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="16" y1="21" x2="16" y2="23"/></svg>',
+    snow: '<svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><line x1="8" y1="22" x2="8" y2="22.01"/><line x1="12" y1="22" x2="12" y2="22.01"/><line x1="16" y1="22" x2="16" y2="22.01"/></svg>',
+    fog: '<svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="16" x2="20" y2="16"/></svg>',
+    storm: '<svg viewBox="0 0 24 24"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><polyline points="13 11 9 17 15 17 11 23"/></svg>'
+  };
+
+  function updateWeatherUI(data, isOffline) {
+    const temp = Math.round(data.temp);
+    const wind = data.wind;
+    const code = data.code;
+    const info = WEATHER_CODES[code] || { desc: '—', icon: 'cloud' };
+    document.getElementById('weatherTemp').textContent = temp + '°C';
+    document.getElementById('weatherDesc').textContent = info.desc + (isOffline ? ' • оффлайн' : '');
+    document.getElementById('weatherIcon').innerHTML = ICON_SVG[info.icon] || ICON_SVG.cloud;
+    document.getElementById('weatherMeta').innerHTML =
+      '<span><svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/></svg>' + wind.toFixed(1) + ' м/с</span>' +
+      '<span><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' + temp + '°C</span>';
+    updateAktivation(temp, wind);
+    document.getElementById('weatherUpdated').textContent =
+      (isOffline ? 'Нет сети • ' : '') + 'Обновлено: ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function updateAktivation(temp, wind) {
+    const el = document.getElementById('aktivation');
+    const textEl = document.getElementById('aktivationText');
+    let threshold;
+    const w = Math.round(wind);
+    if (w <= 0) threshold = -45;
+    else if (w === 1) threshold = -44;
+    else if (w === 2) threshold = -43;
+    else if (w === 3) threshold = -42;
+    else if (w === 4) threshold = -41;
+    else threshold = -41;
+    let isCancelled = (w <= 4) ? (temp <= threshold) : (temp <= -41);
+    el.classList.remove('yes', 'no', 'wait');
+    if (isCancelled) {
+      el.classList.add('yes');
+      textEl.textContent = 'Актировка для 5 класса: ДА (t=' + temp + '°C, ветер ' + wind.toFixed(1) + ' м/с, порог ' + threshold + '°C)';
+    } else {
+      el.classList.add('no');
+      textEl.textContent = 'Актировки нет: t=' + temp + '°C, порог для 5 кл. ' + threshold + '°C (ветер ' + wind.toFixed(1) + ' м/с)';
+    }
+  }
+
+  async function fetchWeather() {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=62.0355&longitude=129.6755&current=temperature_2m,wind_speed_10m,weather_code&timezone=Asia%2FYakutsk';
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const resp = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const json = await resp.json();
+      const cur = json.current;
+      if (cur && typeof cur.temperature_2m === 'number') {
+        updateWeatherUI({
+          temp: cur.temperature_2m,
+          wind: cur.wind_speed_10m || 0,
+          code: cur.weather_code || 0
+        }, false);
+        return;
+      }
+      throw new Error('Bad data');
+    } catch (e) {
+      console.warn('Weather fetch failed', e);
+      updateWeatherUI(WEATHER_FALLBACK, true);
+    }
+  }
+
+  /* ============================================================
+     VACATIONS COUNTDOWN
+  ============================================================ */
+
+  let lastVacSignature = '';
+
+  function renderVacations() {
+    const container = document.getElementById('vacationGrid');
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let html = '';
+    const sigParts = [];
+    for (let i = 0; i < VACATIONS.length; i++) {
+      const v = VACATIONS[i];
+      const target = new Date(v.date + 'T00:00:00');
+      const diffTime = target - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      sigParts.push(diffDays);
+      let cls = '';
+      let label = '';
+      if (diffDays === 0) { cls = ' today'; label = 'сегодня!'; }
+      else if (diffDays > 0 && diffDays <= 7) { cls = ' soon'; label = 'дн.'; }
+      else if (diffDays > 0) { label = 'дн.'; }
+      else { label = 'прошли'; }
+      html += '<div class="vac-card" style="animation-delay:' + (i * 0.08).toFixed(2) + 's">';
+      html += '<div class="vac-name">' + v.name + '</div>';
+      html += '<div class="vac-days' + cls + '">' + (diffDays > 0 ? diffDays : '—') + '</div>';
+      html += '<div class="vac-sub">' + label + '</div>';
+      html += '</div>';
+    }
+    const sig = sigParts.join(',');
+    if (sig !== lastVacSignature) {
+      lastVacSignature = sig;
+      container.innerHTML = html;
+    }
+  }
+
+  /* ============================================================
+     SETTINGS MODAL
+  ============================================================ */
+
+  function openSettings() {
+    renderSettingsEditors();
+    document.getElementById('settingsModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSettings() {
+    document.getElementById('settingsModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function renderSettingsEditors() {
+    renderBellsEditor();
+    renderLessonsEditor();
+    renderRoomsEditor();
+  }
+  function renderBellsEditor() {
+    const container = document.getElementById('bellsEditor');
+    let html = '';
+    for (let i = 0; i < 6; i++) {
+      const b = state.bells[i] || { start: '00:00', end: '00:00' };
+      html += '<div class="set-row">';
+      html += '<span class="set-label">' + (i + 1) + ' ур.</span>';
+      html += '<input type="time" class="set-input" data-bell-start="' + i + '" value="' + b.start + '">';
+      html += '<span style="color:var(--text-faint);font-size:11px;">–</span>';
+      html += '<input type="time" class="set-input" data-bell-end="' + i + '" value="' + b.end + '">';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+  }
+  function renderLessonsEditor() {
+    const container = document.getElementById('lessonsEditor');
+    let html = '';
+    for (const day of DAYS) {
+      const lessons = state.lessons[day] || [];
+      html += '<div class="set-day-title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' + DAYS_FULL[DAYS.indexOf(day)] + '</div>';
+      for (let i = 0; i < 6; i++) {
+        const l = lessons[i];
+        const name = l ? l.name : '';
+        html += '<div class="set-lesson-row">';
+        html += '<span class="set-lesson-num">' + (i + 1) + '</span>';
+        html += '<input class="set-lesson-input" data-lesson-day="' + day + '" data-lesson-idx="' + i + '" value="' + escapeHtml(name) + '" placeholder="Нет урока">';
+        html += '</div>';
+      }
+    }
+    container.innerHTML = html;
+  }
+  function renderRoomsEditor() {
+    const container = document.getElementById('roomsEditor');
+    let html = '';
+    for (const day of DAYS) {
+      const lessons = state.lessons[day] || [];
+      html += '<div class="set-day-title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' + DAYS_FULL[DAYS.indexOf(day)] + '</div>';
+      for (let i = 0; i < lessons.length; i++) {
+        const l = lessons[i];
+        const roomDisplay = l.room1 && l.room2 ? (l.room1 + ', ' + l.room2) : (l.room || '');
+        html += '<div class="set-lesson-row">';
+        html += '<span class="set-lesson-num">' + (i + 1) + '</span>';
+        html += '<span style="flex:1;font-size:11px;color:var(--text-dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(l.name) + '</span>';
+        html += '<input class="set-lesson-input room" data-room-day="' + day + '" data-room-idx="' + i + '" value="' + escapeHtml(roomDisplay) + '" placeholder="Каб.">';
+        html += '</div>';
+      }
+    }
+    container.innerHTML = html;
+  }
+  function saveBells() {
+    const starts = document.querySelectorAll('[data-bell-start]');
+    const ends = document.querySelectorAll('[data-bell-end]');
+    for (let i = 0; i < 6; i++) {
+      const s = starts[i] ? starts[i].value : '00:00';
+      const e = ends[i] ? ends[i].value : '00:00';
+      state.bells[i] = { start: s || '00:00', end: e || '00:00' };
+    }
+    saveState();
+    lastStatusKey = '';
+    updateMainWidget();
+    showToast('Звонки сохранены');
+  }
+  function saveLessons() {
+    const inputs = document.querySelectorAll('[data-lesson-day]');
+    const newLessons = {};
+    for (const day of DAYS) newLessons[day] = [];
+    inputs.forEach(inp => {
+      const day = inp.dataset.lessonDay;
+      const idx = parseInt(inp.dataset.lessonIdx, 10);
+      const val = inp.value.trim();
+      if (val) {
+        let room = '', room1 = '', room2 = '';
+        const old = state.lessons[day] && state.lessons[day][idx];
+        if (old) { room = old.room || ''; room1 = old.room1 || ''; room2 = old.room2 || ''; }
+        const obj = { name: val, room: room };
+        if (room1 && room2) { obj.room1 = room1; obj.room2 = room2; }
+        newLessons[day][idx] = obj;
+      }
+    });
+    for (const day of DAYS) newLessons[day] = newLessons[day].filter(Boolean);
+    state.lessons = newLessons;
+    saveState();
+    lastStatusKey = '';
+    updateMainWidget();
+    renderDayLessons(DAYS[state.selectedDay], -1, getTodayDayIndex(), getNowMinutes());
+    populateHwSubjects();
+    showToast('Уроки сохранены');
+  }
+  function saveRooms() {
+    const inputs = document.querySelectorAll('[data-room-day]');
+    inputs.forEach(inp => {
+      const day = inp.dataset.roomDay;
+      const idx = parseInt(inp.dataset.roomIdx, 10);
+      const val = inp.value.trim();
+      const lesson = state.lessons[day] && state.lessons[day][idx];
+      if (!lesson) return;
+      const parts = val.split(',').map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        lesson.room1 = parts[0];
+        lesson.room2 = parts[1];
+        lesson.room = parts.join(', ');
+      } else {
+        lesson.room = val;
+        delete lesson.room1;
+        delete lesson.room2;
+      }
+    });
+    saveState();
+    lastStatusKey = '';
+    updateMainWidget();
+    renderDayLessons(DAYS[state.selectedDay], -1, getTodayDayIndex(), getNowMinutes());
+    showToast('Кабинеты сохранены');
+  }
+
+  /* ============================================================
+     BINDINGS & INIT
+  ============================================================ */
+
+  function bindGroupSwitch() {
+    document.querySelectorAll('.group-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const g = parseInt(btn.dataset.group, 10);
+        if (g !== state.group) {
+          state.group = g;
+          saveState();
+          document.querySelectorAll('.group-btn').forEach(b => {
+            b.classList.toggle('active', parseInt(b.dataset.group, 10) === g);
+          });
+          lastStatusKey = '';
+          lastRoomText = '';
+          updateMainWidget();
+          showToast('Группа ' + g);
+        }
+      });
+    });
+  }
+
+  function bindSettings() {
+    document.getElementById('openSettings').addEventListener('click', openSettings);
+    document.getElementById('closeSettings').addEventListener('click', closeSettings);
+    document.getElementById('settingsModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeSettings();
+    });
+    document.querySelectorAll('.settings-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + target).classList.add('active');
+      });
+    });
+    document.getElementById('saveBells').addEventListener('click', saveBells);
+    document.getElementById('saveLessons').addEventListener('click', saveLessons);
+    document.getElementById('saveRooms').addEventListener('click', saveRooms);
+  }
+
+  function bindHwAndReminders() {
+    document.getElementById('hwAddBtn').addEventListener('click', addHomework);
+    document.getElementById('hwTask').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addHomework();
+    });
+    document.getElementById('remAddBtn').addEventListener('click', addReminder);
+    document.getElementById('remText').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addReminder();
+    });
+  }
+
+  function init() {
+    loadState();
+    document.querySelectorAll('.group-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.group, 10) === state.group);
+    });
+
+    renderDaySwitcher();
+    populateHwSubjects();
+    renderHomework();
+    renderReminders();
+    renderGpa();
+    bindCalculator();
+    bindGpa();
+    bindCalcTabs();
+    bindGroupSwitch();
+    bindSettings();
+    bindHwAndReminders();
+
+    updateClock();
+    updateMainWidget();
+    renderVacations();
+    fetchWeather();
+
+    setInterval(() => {
+      updateClock();
+      updateMainWidget();
+      checkReminders();
+    }, 1000);
+
+    setInterval(() => { renderVacations(); }, 60000);
+    setInterval(() => { fetchWeather(); }, 10 * 60 * 1000);
+
+    const resumeAudio = () => {
+      ensureAudioCtx();
+      document.removeEventListener('touchstart', resumeAudio);
+      document.removeEventListener('click', resumeAudio);
+    };
+    document.addEventListener('touchstart', resumeAudio, { passive: true });
+    document.addEventListener('click', resumeAudio);
+
+    const todayIdx = getTodayDayIndex();
+    if (todayIdx >= 0 && state.selectedDay === 0 && !localStorage.getItem(STORAGE_KEY)) {
+      state.selectedDay = todayIdx;
+      saveState();
+      renderDaySwitcher();
+      renderHomework();
+      populateHwSubjects();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>
